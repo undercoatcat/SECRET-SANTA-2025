@@ -7,11 +7,8 @@
   <title>Secret Santa ARG</title>
   <style>
     :root {
-      --bg1: #0f1724;
-      --bg2: #1b2a4a;
-      --card: #ffffffee;
-      --accent: #ffb86b;
-      --glass: rgba(255, 255, 255, 0.06);
+      --bg1: #0b101a;
+      --bg2: #1e2e52;
     }
 
     html,
@@ -22,30 +19,25 @@
     }
 
     body {
-      background: radial-gradient(1000px 600px at 10% 20%, #24365a 0%, transparent 20%),
-        linear-gradient(180deg, var(--bg1), var(--bg2));
-      color: #e6eef8;
+      background: radial-gradient(1000px 600px at 10% 20%, #1c2a46 0%, transparent 20%),
+                  radial-gradient(1500px 900px at 73% 43%, #1c2a46 0%, transparent 20%),
+                  radial-gradient(500px 400px at 23% 75%, #1f2f4e 0%, transparent 20%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: #fffedb;
       display: flex;
-      align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
     .snow-canvas {
       position: fixed;
-      inset: 0;
-      pointer-events: none;
       z-index: 0
     }
 
     .scene {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
+
+      z-index: 1; 
       width: 92%;
-      padding: 48px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
@@ -54,28 +46,12 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
       border-radius: 18px;
       padding: 30px;
-      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 255, 255, 0.03);
     }
 
     .title {
       display: flex;
-      align-items: center;
-      gap: 14px
-    }
-
-    .logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #ffd7b5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #2b1a00;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35)
     }
 
     h1 {
@@ -83,14 +59,10 @@
       font-size: 1.8rem
     }
 
-    p.lead {
-      opacity: 0.9
-    }
-
     .clue-card {
       margin-top: 18px;
       padding: 18px;
-      border-radius: 12px;
+      border-radius: 18px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
       border: 1px solid rgba(255, 255, 255, 0.03)
     }
@@ -104,92 +76,10 @@
       word-break: break-all
     }
 
-    .controls {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px
-    }
-
-    input[type=number],
-    input[type=text] {
-      padding: 10px;
-      border-radius: 10px;
-      border: none;
-      background: rgba(255, 255, 255, 0.03);
-      color: inherit;
-      min-width: 0
-    }
-
-    button {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent);
-      color: #2b1a00;
-      font-weight: 600;
-      cursor: pointer
-    }
-
-    button.ghost {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      color: inherit
-    }
-
-    .right {
-      position: relative;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-      border-radius: 18px;
-      padding: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.03);
-      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6)
-    }
-
-    .tree {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center
-    }
-
-    footer {
-      margin-top: 18px;
-      font-size: 0.84rem;
-      opacity: 0.9
-    }
-
     @media (max-width:880px) {
       .scene {
         grid-template-columns: 1fr;
       }
-
-      .right {
-        order: -1
-      }
-    }
-
-    .ornament {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, #ffd7b5, #ffb86b);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #2b1a00;
-      font-weight: 700
-    }
-
-    .twinkle {
-      position: absolute;
-      right: 18px;
-      top: 18px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.6);
-      filter: blur(2px);
-      opacity: 0.6
     }
   </style>
 </head>
@@ -201,21 +91,21 @@
   <div class="scene" role="main">
     <section class="left">
       <div class="title">
-        <div class="logo">❄️</div>
         <div>
-          <h1>Next Hint</h1>
-          <p class="lead">Hey yo hold up! Here's a little winter puzzle for you... You must decode the message to move
+          <h1>Hello there fellow puzzle enjoyer</h1>
+          <hr>
+          <p class="lead">hold up now! You don't want to miss this, stranger. Here's a little winter puzzle for you... You must decode the message to move
             forward.</p>
         </div>
       </div>
 
       <div class="clue-card" aria-live="polite">
         <strong>Encoded clue</strong>
-        <div class="encoded" id="encodedText">uggcf://haqrepbngpng.tvguho.vb/FRPERGFNAGN/thvqr.ugzy</div>
+        <div class="encoded">uggcf://haqrepbngpng.tvguho.vb/Frperg-Fnagn-2025/thvqr.ugzy</div>
 
         <div style="margin-top:12px">
           <details>
-            <summary>Spoiler</summary>Use the Caesar shift cipher to decode the clue!
+            <summary>Solution</summary>Use the Caesar shift cipher to decode the clue!
           </details>
         </div>
 
