@@ -10,52 +10,58 @@
     }
 
     body {
+        margin: 0;
         background: #000;
-        color: #ff3b3b;
+        color: #ff0000;
         font-family: "Courier New", monospace;
-        height: 100vh;
         overflow: hidden;
+
+        text-shadow: 0 0 6px #ff0000, 0 0 12px #ff0000;
+        animation: flicker 0.12s infinite;
+
+        filter: url("#crt");
+
+        height: 100vh;
+        width: 100vw;
 
         display: flex;
         justify-content: center;
         align-items: center;
-
-        text-shadow: 0 0 8px #ff2a2a, 0 0 14px #ff1a1a;
-
-        animation: flicker 0.12s infinite alternate;
-        filter: url("#crt");
-        position: relative;
     }
 
     body::before {
         content: "";
-        position: absolute;
+        position: fixed;
         inset: 0;
+        z-index: 9;
+        pointer-events: none;
+
         background: repeating-linear-gradient(
             to bottom,
-            rgba(255,0,0,0.15) 0,
-            rgba(255,0,0,0.15) 3px,
-            rgba(255,0,0,0.05) 6px
+            rgba(255, 0, 0, 0.25) 0px,
+            rgba(255, 0, 0, 0.25) 6px,
+            rgba(255, 0, 0, 0.05) 12px
         );
-        pointer-events: none;
-        z-index: 999;
-        mix-blend-mode: screen;
+
+        mix-blend-mode: overlay;
     }
 
     body::after {
         content: "";
-        position: absolute;
+        position: fixed;
         inset: 0;
-        background: radial-gradient(circle,
-            rgba(0,0,0,0) 45%,
-            rgba(0,0,0,0.55) 100%);
+        z-index: 8;
         pointer-events: none;
-        z-index: 998;
+
+        background: radial-gradient(circle,
+            rgba(0,0,0,0) 50%,
+            rgba(0,0,0,0.45) 100%
+        );
     }
 
     @keyframes flicker {
-        0% { opacity: 1; }
-        50% { opacity: 0.94; }
+        0%   { opacity: 1; }
+        50%  { opacity: 0.92; }
         100% { opacity: 1; }
     }
 
@@ -90,32 +96,25 @@
 
 <script>
 const endingLore = 
-`You've reached the end of the scenarios.
+`They've reached the end of the scenarios.
 
 Few make it this far.
-Fewer still understand what waits here.
+Fewer yet understand what awaits for them ahead.
 
-But you... you kept going.
+I like this player. It played well. It did not give up.
 
-Now listen carefully.
+Sometimes they would rush through the puzzles blazingly fast. Other times they would pull their hair for hours on end.
+Sometimes they would immerse themselves in the puzzle. Other times they would make up their own puzzles in their minds.
+And sometimes the player believed the universe had spoken to it through the zeros and ones, through the electricity of the world, through the scrolling words on a screen at the end of a dream
 
-Every path ends with a choice.
-Every choice ends with a price to pay.
+And the game was over and the player woke up from the dream. And the player began a new dream. And the player dreamed again, dreamed better.
 
-And now to my secret santa:
+The player has something they need to do now, they need to tell everyone that they've made it.
 
-1. Buy me a mid PC with a mid GPU
-   (yeah you probably aren't doing that)
+You are the player.
 
-2. Draw me something cool and good related to my interests!
-   You can find them in the helping guide
-
-3. Anything creative, music, photography, anything!
-
-4. If you absolutely cannot do any of the above
-   just gift me whatever you would like :)
-   
-5. A single 32GB ddr5 desktop ram stick`;
+Wake up.
+`;
 
 const box = document.getElementById("ending-text");
 let i = 0;
