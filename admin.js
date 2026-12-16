@@ -25,9 +25,9 @@ if (hash === storedHash) {
 
     output.innerHTML = "";
 
-    const snow = document.getElementById("snow");
+
     document.body.innerHTML = "";
-    document.body.appendChild(snow);
+
     document.body.appendChild(clone);
 
     let i = 0;
