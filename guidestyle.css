@@ -8,19 +8,9 @@ body {
 }
 
 body {
-    background: url('parchment.png') center/cover no-repeat fixed;
+    background: url('bg.png');
     font-family: "Times New Roman", serif;
     color: #3a2a20;
-}
-
-#snow {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
 }
 
 .container {
@@ -31,8 +21,6 @@ body {
 }
 
 .title-image {
-    width: 550px;
-    max-width: 90%;
     display: block;
     margin: 0 auto 40px auto;
 }
@@ -40,21 +28,12 @@ body {
 .links {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    font-size: 18px;
-}
-
-.links a {
-    color: #4a2f69;
-    text-decoration: none;
-}
-
-.links a:hover {
-    text-decoration: underline;
+    gap: 20px;
+    font-size: large;
 }
 
 .about-title {
-    font-size: 32px;
+    font-size: xx-large;
     margin-bottom: 20px;
     color: #3a2a20;
 }
